@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Service Desk Voice</title>
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1rem;font:18px/1.5 system-ui;color:#183349}input,button{padding:.65rem;font:inherit}input{width:65%}li{margin:1rem 0}button{cursor:pointer}</style></head>
+<body><h1>Service Desk Voice</h1><p>Try a synthetic customer request about opening hours or speaking with a person.</p>
+<form><label>Customer turn<br><input required maxlength="500"></label> <button>Process</button></form>
+<p role="status"></p><button type="button" id="speak" disabled>Read latest reply aloud</button><h2>Recorded turns</h2><ol></ol>
+<script>
+const list=document.querySelector('ol'),status=document.querySelector('[role=status]'),speak=document.querySelector('#speak')
+let latest='',pending
+async function refresh(){const response=await fetch('/api/turns');if(!response.ok)throw Error();const rows=await response.json();list.replaceChildren();for(const row of rows){const item=document.createElement('li');item.textContent=row.intent+' — '+row.reply;list.append(item)}latest=rows.at(-1)?.reply||'';speak.disabled=!latest||!('speechSynthesis' in window)}
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();const input=document.querySelector('input'),button=e.currentTarget.querySelector('button'),text=input.value.trim();if(!text)return;if(!pending||pending.text!==text)pending={event:crypto.randomUUID(),text};button.disabled=true;try{const r=await fetch('/api/turns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pending)});if(!r.ok)throw Error();await refresh();pending=null;input.value='';status.textContent='Turn recorded'}catch{status.textContent='Unable to confirm. Retry the same turn.'}finally{button.disabled=false}}
+speak.onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(latest))}
+refresh().catch(()=>status.textContent='History unavailable')
+</script></body></html>
