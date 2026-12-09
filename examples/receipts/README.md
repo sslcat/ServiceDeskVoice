@@ -1,0 +1,5 @@
+# Synthetic signed service-desk receipts
+
+Run dotnet run --project examples/receipts/Receipts.csproj with .NET 10. The issuer generates an ephemeral P-256 key and signs a receipt containing a synthetic identifier, audience, and expiry. The verifier takes only the trusted public key, verifies the signature over the original bytes, then checks the application claims. The five runnable checks cover the valid case, expiry boundary, expected audience, an unrelated key and malformed input.
+
+The example is a local exercise in statically typed code and signed data minimization. It is a custom demo format. It does not issue real credentials, store private keys, implement revocation, claim compatibility with a VC standard or connect to government systems. For an interview, explain how a production verifier would obtain trusted public keys, rotate them and handle revocation.

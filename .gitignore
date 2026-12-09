@@ -1,2 +1,4 @@
 *.sqlite*
 node_modules/
+examples/receipts/bin/
+examples/receipts/obj/
