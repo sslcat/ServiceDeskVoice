@@ -1,0 +1,20 @@
+@prefix ex: <https://example.org/catalog/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:vocabulary a owl:Ontology, skos:ConceptScheme ;
+    dct:title "Synthetic equipment catalog"@en ;
+    owl:versionInfo "1.0" ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> .
+
+ex:equipment a skos:Concept ; skos:inScheme ex:vocabulary ;
+    skos:prefLabel "Equipment"@en .
+ex:sensor a skos:Concept ; skos:inScheme ex:vocabulary ;
+    skos:broader ex:equipment ; skos:prefLabel "Sensor"@en ;
+    skos:altLabel "Detector"@en .
+ex:temperature_sensor a skos:Concept ; skos:inScheme ex:vocabulary ;
+    skos:broader ex:sensor ; skos:prefLabel "Temperature sensor"@en ;
+    skos:altLabel "Thermometer"@en .
+ex:pump a skos:Concept ; skos:inScheme ex:vocabulary ;
+    skos:broader ex:equipment ; skos:prefLabel "Pump"@en .
