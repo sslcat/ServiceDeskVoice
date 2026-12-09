@@ -5,3 +5,8 @@ An independent, local demonstration of a synthetic dealership service desk. A ty
 Run `node --test app.test.mjs` with Node 24, then `node app.mjs` and open http://127.0.0.1:5186. Use synthetic examples only. The Node HTTP endpoint validates input and writes the event ID, intent and reply to SQLite. It does not store raw customer text. The client keeps the event ID on retry so one request creates one row. Tests cover routing, repeated delivery, persistence across database reopening, HTTP errors and history. A real CRM adapter would need consent, authentication, retention and handoff ownership rules.
 
 For an interview, trace a retry after an unknown response: the same event ID returns its persisted result before any new action. Explain where a model could replace intent classification and why identifiers and side effects should remain outside the model.
+## GraphQL feedback exercise
+
+Run npm ci, node feedback-demo.mjs ACCESS, and node --test. The isolated exercise uses GraphQL.js to turn a small synthetic dataset into typed queries, enum filters and grouped counts. Queries execute locally. It does not include customer records, an NLP model, a hosted endpoint or a federated schema. The three GraphQL tests cover field selection, validation and aggregation.
+
+Interview walkthrough: trace the variable from the document to the resolver and explain what changes when filtering moves to a database. Compare this query contract with the existing REST turn API.

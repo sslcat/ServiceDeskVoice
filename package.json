@@ -1,0 +1,24 @@
+{
+  "name": "servicedeskvoice",
+  "version": "1.0.0",
+  "description": "An independent, local demonstration of a synthetic dealership service desk. A typed customer turn is routed to an hours response, a simulated handoff request or a clarifying question. The browser offers text-to-speech playback where supported. Intent recognition is deterministic. There is no live phone, CRM, model provider or messaging connection.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sslcat/ServiceDeskVoice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sslcat/ServiceDeskVoice/issues"
+  },
+  "homepage": "https://github.com/sslcat/ServiceDeskVoice#readme",
+  "dependencies": {
+    "graphql": "^17.1.0"
+  }
+}
