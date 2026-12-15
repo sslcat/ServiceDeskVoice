@@ -10,3 +10,9 @@ For an interview, trace a retry after an unknown response: the same event ID ret
 Run npm ci, node feedback-demo.mjs ACCESS, and node --test. The isolated exercise uses GraphQL.js to turn a small synthetic dataset into typed queries, enum filters and grouped counts. Queries execute locally. It does not include customer records, an NLP model, a hosted endpoint or a federated schema. The three GraphQL tests cover field selection, validation and aggregation.
 
 Interview walkthrough: trace the variable from the document to the resolver and explain what changes when filtering moves to a database. Compare this query contract with the existing REST turn API.
+
+## Ticket handoff over MCP
+
+[Resolution Lab](examples/resolution_lab/README.md) links a synthetic HTTP handoff to a scoped Python MCP server. Inspect a ticket, retrieve cited guidance, retry a proposal and review its persisted outcome. The walkthrough includes reproducible checks, the raw measurements and a local browser report.
+
+![Resolution Lab running on synthetic tickets](examples/resolution_lab/reports/handoff.png)

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolution Lab · Handoff report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#182d39;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1170px;margin:auto;padding:34px 35px}header,section,.stack,.metrics,.labelrow{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header{border-bottom:1px solid #c2d3d5;padding-bottom:21px}.mark{font-size:13px;letter-spacing:.16em;font-weight:720;text-transform:uppercase}
+.mono,time,code,.trace span,td:not(:first-child){font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}time,.fine{font-size:14px;color:#4b616f}
+h1{font-size:33px;letter-spacing:-1px;margin:16px 0 4px}p{margin:6px 0}h2{font-size:18px;margin:0 0 12px;letter-spacing:-.25px}
+.tag{background:#d6f3ea;color:#00574e;padding:5px 11px;border-radius:15px;font-size:13px;font-weight:650}.dark{background:#102f3d;color:white;border-radius:12px;padding:20px 28px;margin:20px 0}
+.metrics{gap:22px;align-items:stretch}.metrics div{padding-left:22px;flex:1;border-left:1px solid #416371}.metrics div:first-child{border:none;padding:0}.metrics small{display:block;color:#b5d5d7}
+strong{font-size:28px;letter-spacing:-1px;font-weight:640}.panel{border-radius:12px;background:white;border:1px solid #d4dede;padding:20px 23px;min-width:0}
+.stack{align-items:stretch;display:grid;grid-template-columns:1fr 1.32fr}.trace{margin:0;padding:0;list-style:none;counter-reset:item}
+.trace li{display:grid;grid-template-columns:28px 1fr;gap:3px 9px;padding:11px 0;border-top:1px solid #e5ebee}
+.trace li:before{content:counter(item);counter-increment:item;grid-row:span 2;align-self:center;background:#ecf6f5;text-align:center;border-radius:4px;color:#046f6c;padding:2px}
+.trace span{font-size:13px;color:#3e5d6c}.trace b{font-size:15px}table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{text-align:left;padding:5px 3px;border-top:1px solid #e3e9eb}td:last-child{color:#13705b;font-weight:bold}
+th{font-weight:550;color:#466270}footer{padding-top:16px;font-size:13px;color:#445e6a}details{padding:13px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:790px){main{padding:18px}.stack{grid-template-columns:1fr}header,section,.metrics{flex-wrap:wrap}.metrics div{padding-left:0;min-width:40%;border:none}.panel{padding:13px}time{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="mark">Service Desk Voice &nbsp; / &nbsp; Resolution Lab</div><time id="time"></time></header>
+<section><div><h1>Handoff to a review queue</h1><p class="fine" id="summary"></p></div><span class="tag">Synthetic data · Local run</span></section>
+<div class="dark metrics" id="metrics"></div>
+<div class="stack">
+<div class="panel"><h2>Event trace</h2><ol class="trace" id="trace"></ol></div>
+<div class="panel"><h2>Knowledge lookup checks</h2><table><thead><tr><th>Query</th><th>Expected</th><th>Returned</th><th>Check</th></tr></thead><tbody id="cases"></tbody></table></div>
+</div>
+<footer><div id="method"></div><div id="host"></div><details><summary>Inspect raw measurements and audit records</summary><pre id="raw"></pre></details></footer>
+</main>
+<script id="data" type="application/json">__RECORD__</script>
+<script>
+const r=JSON.parse(document.getElementById('data').textContent)
+const el=id=>document.getElementById(id)
+function add(parent,tag,text){const child=document.createElement(tag); if(text!==undefined)child.textContent=text;parent.append(child);return child}
+const {context,initial,retry,final,events,platform:p,timing_ms:t}=r
+el('time').textContent=r.recorded.replace('T',' ').replace('+00:00',' UTC')
+el('summary').textContent=[r.handoff.event,context.ticket.id,context.ticket.title].join('   /   ')
+for(const [title,value] of [['Fixture checks',r.cases.filter(x=>x.passed).length+' / '+r.cases.length],['Measured calls',t.samples.length],['Median round trip',t.p50.toFixed(2)+' ms'],['95th percentile',t.p95.toFixed(2)+' ms']]){
+  const box=add(el('metrics'),'div');add(box,'small',title);add(box,'strong',value)
+}
+for(const [title,detail] of [
+  ['Node HTTP handoff', r.handoff.intent+' · '+r.handoff.event],
+  ['Scoped ticket lookup',context.ticket.kind+' '+context.ticket.device+' · v'+context.ticket.version],
+  ['Matching knowledge article',context.recommendation.id+' · '+context.recommendation.title],
+  ['MCP proposal',initial.queue+' · '+initial.state],
+  ['Duplicate delivery','Replay '+retry.replay+' · '+events.length+' total audit rows'],
+  ['Host review and database readback',events[events.length-1].outcome+' · '+(final.queue??'unassigned')+' · v'+final.version]
+]){const row=add(el('trace'),'li');add(row,'b',title);add(row,'span',detail)}
+for(const c of r.cases){let row=add(el('cases'),'tr');for(const v of [c.query,c.expected??'None',c.actual??'None',c.passed?'Pass':'Fail'])add(row,'td',v)}
+el('method').textContent='Sequential MCP lookups over stdio after warm-up. Process start and tool discovery ('+t.start_and_list+' ms) excluded.'
+el('host').textContent=[p.cpu,p.os,'Node '+p.node,'Python '+p.python,'MCP '+p.mcp,'SQLite '+p.sqlite].join('   ·   ')
+el('raw').textContent=JSON.stringify(r,null,2)
+</script></body></html>

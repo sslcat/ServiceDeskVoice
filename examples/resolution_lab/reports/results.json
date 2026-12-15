@@ -1,0 +1,280 @@
+{
+  "recorded": "2026-12-15T23:31:05+00:00",
+  "platform": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 225U",
+    "os": "Windows 11",
+    "python": "3.12.15",
+    "sqlite": "3.53.1",
+    "mcp": "2.3.0",
+    "node": "v24.22.2"
+  },
+  "tools": [
+    "find_guidance",
+    "inspect_ticket",
+    "propose_routing"
+  ],
+  "handoff": {
+    "event": "demo-voice-17",
+    "intent": "handoff"
+  },
+  "context": {
+    "ticket": {
+      "id": "T-10",
+      "title": "Missing headset",
+      "issue": "Headset replacement for a new laptop",
+      "version": 1,
+      "queue": null,
+      "device": "L-72",
+      "kind": "Notebook"
+    },
+    "evidence": [
+      {
+        "id": "K-01",
+        "title": "Headset replacement",
+        "details": "Request a replacement headset through equipment support.",
+        "queue": "equipment"
+      }
+    ],
+    "recommendation": {
+      "id": "K-01",
+      "title": "Headset replacement",
+      "details": "Request a replacement headset through equipment support.",
+      "queue": "equipment"
+    }
+  },
+  "initial": {
+    "event": "demo-voice-17",
+    "state": "pending",
+    "queue": "equipment",
+    "replay": false
+  },
+  "retry": {
+    "event": "demo-voice-17",
+    "state": "pending",
+    "queue": "equipment",
+    "replay": true
+  },
+  "events": [
+    {
+      "seq": 1,
+      "event": "demo-voice-17",
+      "outcome": "proposed"
+    },
+    {
+      "seq": 2,
+      "event": "demo-voice-17",
+      "outcome": "routed"
+    }
+  ],
+  "final": {
+    "id": "T-10",
+    "title": "Missing headset",
+    "issue": "Headset replacement for a new laptop",
+    "version": 2,
+    "queue": "equipment",
+    "device": "L-72",
+    "kind": "Notebook"
+  },
+  "cases": [
+    {
+      "query": "Replacement headset",
+      "expected": "K-01",
+      "actual": "K-01",
+      "passed": true
+    },
+    {
+      "query": "Headsets",
+      "expected": "K-01",
+      "actual": "K-01",
+      "passed": true
+    },
+    {
+      "query": "My expense report",
+      "expected": "K-02",
+      "actual": "K-02",
+      "passed": true
+    },
+    {
+      "query": "upload travel receipt",
+      "expected": "K-02",
+      "actual": "K-02",
+      "passed": true
+    },
+    {
+      "query": "design license",
+      "expected": "K-03",
+      "actual": "K-03",
+      "passed": true
+    },
+    {
+      "query": "Software owner",
+      "expected": "K-03",
+      "actual": "K-03",
+      "passed": true
+    },
+    {
+      "query": "External display",
+      "expected": "K-04",
+      "actual": "K-04",
+      "passed": true
+    },
+    {
+      "query": "faulty display",
+      "expected": "K-04",
+      "actual": "K-04",
+      "passed": true
+    },
+    {
+      "query": "Door badge",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "query": "I have a question",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "query": "Printer offline",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "query": "Meeting room",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    }
+  ],
+  "query_digest": "d430bc48aa10988a92d43eb20e4a53b7be77f70dae551f43bbd22c48afab9815",
+  "timing_ms": {
+    "start_and_list": 1357.3,
+    "p50": 3.5303,
+    "p95": 4.8462,
+    "samples": [
+      3.2408,
+      3.4102,
+      3.7709,
+      4.1384,
+      4.0486,
+      2.934,
+      3.0707,
+      3.2425,
+      3.4503,
+      3.4197,
+      2.7596,
+      2.9649,
+      3.1235,
+      3.5793,
+      3.7823,
+      2.9147,
+      2.8264,
+      2.7937,
+      2.7239,
+      3.7258,
+      2.9178,
+      2.6562,
+      2.6823,
+      2.3365,
+      3.5109,
+      4.2924,
+      3.2493,
+      3.5406,
+      3.5943,
+      4.6199,
+      3.0179,
+      3.0701,
+      2.6199,
+      3.1105,
+      4.0058,
+      4.3545,
+      4.1629,
+      3.8474,
+      5.0361,
+      4.0532,
+      3.5073,
+      3.0696,
+      3.6619,
+      3.5611,
+      3.1667,
+      2.924,
+      3.881,
+      3.281,
+      3.6903,
+      6.6762,
+      4.5621,
+      4.808,
+      4.341,
+      5.06,
+      4.5508,
+      3.7011,
+      3.9936,
+      3.7175,
+      3.3601,
+      4.3909,
+      5.3222,
+      5.7461,
+      4.2621,
+      4.8462,
+      4.3266,
+      3.5958,
+      3.977,
+      4.219,
+      3.808,
+      3.4853,
+      3.628,
+      4.219,
+      4.6707,
+      6.233,
+      4.3806,
+      3.1262,
+      3.425,
+      3.53,
+      4.3619,
+      4.0027,
+      3.4303,
+      3.2059,
+      3.834,
+      4.2918,
+      3.4956,
+      3.1692,
+      3.0924,
+      3.5844,
+      3.6174,
+      3.2206,
+      3.3354,
+      3.2663,
+      4.2142,
+      3.8433,
+      3.4281,
+      3.1852,
+      2.7504,
+      4.2277,
+      3.5374,
+      3.116,
+      3.2614,
+      3.5303,
+      4.4217,
+      3.4732,
+      2.7722,
+      2.9568,
+      3.6438,
+      3.2451,
+      2.8834,
+      2.6766,
+      2.6802,
+      3.9156,
+      4.591,
+      3.4972,
+      3.1337,
+      2.8921,
+      3.2695,
+      3.9133,
+      3.2559,
+      3.7521
+    ]
+  }
+}
