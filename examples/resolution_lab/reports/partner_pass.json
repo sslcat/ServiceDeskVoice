@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "tenant": "north",
+      "observed": {
+        "device": "L-72",
+        "queue": "equipment",
+        "article": "K-01"
+      },
+      "version": 1,
+      "unassigned_read_denied": true,
+      "mismatches": [],
+      "replayed": true,
+      "decision": "routed",
+      "persisted_queue": "equipment"
+    },
+    {
+      "tenant": "west",
+      "observed": {
+        "device": "L-10",
+        "queue": "travel",
+        "article": "K-02"
+      },
+      "version": 1,
+      "unassigned_read_denied": true,
+      "mismatches": [],
+      "replayed": true,
+      "decision": "declined",
+      "persisted_queue": null
+    }
+  ],
+  "proposals": 2,
+  "audits": 4,
+  "plan_sha256": "2dee58dea4eeed2492e1d31ec7def4bb14f6df1146c8e2b0d13b7bbec6f5c9ff",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 225U",
+    "os": "Windows 11",
+    "python": "3.12.15",
+    "sqlite": "3.53.1",
+    "mcp": "2.3.0",
+    "node": "v24.22.2"
+  }
+}

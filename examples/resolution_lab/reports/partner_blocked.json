@@ -1,0 +1,42 @@
+{
+  "status": "blocked",
+  "checks": [
+    {
+      "tenant": "north",
+      "observed": {
+        "device": "L-72",
+        "queue": "equipment",
+        "article": "K-01"
+      },
+      "version": 1,
+      "unassigned_read_denied": true,
+      "mismatches": [],
+      "persisted_queue": null
+    },
+    {
+      "tenant": "west",
+      "observed": {
+        "device": "L-10",
+        "queue": "travel",
+        "article": "K-02"
+      },
+      "version": 1,
+      "unassigned_read_denied": true,
+      "mismatches": [
+        "queue"
+      ],
+      "persisted_queue": null
+    }
+  ],
+  "proposals": 0,
+  "audits": 0,
+  "plan_sha256": "767ed7e31c42f2cd485e4da78ec4c614e137044e65392e71c50881569b30790e",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 225U",
+    "os": "Windows 11",
+    "python": "3.12.15",
+    "sqlite": "3.53.1",
+    "mcp": "2.3.0",
+    "node": "v24.22.2"
+  }
+}

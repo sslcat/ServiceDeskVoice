@@ -6,6 +6,8 @@ The demo sends one invented request through the existing Node service. A Python 
 
 ![Browser view of the local handoff report with its six stages, fixture checks and timing summary](reports/handoff.png)
 
+The [two-workspace workshop](PARTNER.md) tests what happens when a second team reuses the first team’s ticket identifiers and has a different queue policy. It includes an executable rollout check and a deliberately wrong mapping.
+
 ## Try it
 
 Use Node 24, uv and Python 3.12 with SQLite FTS5. From this directory run

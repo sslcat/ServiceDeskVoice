@@ -1,0 +1,16 @@
+[
+  {
+    "profile": "fern",
+    "device": "L-72",
+    "article": "K-01",
+    "queue": "equipment",
+    "decision": "approve"
+  },
+  {
+    "profile": "kel",
+    "device": "L-10",
+    "article": "K-02",
+    "queue": "finance",
+    "decision": "decline"
+  }
+]
