@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.onnx
+local/
+.env*
+reports/local/

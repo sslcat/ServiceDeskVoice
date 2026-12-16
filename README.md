@@ -22,3 +22,9 @@ Interview walkthrough: trace the variable from the document to the resolver and 
 [Post-call review](examples/call_review/README.md) uses the ElevenLabs Python SDK offline to verify signed synthetic calls. Inspect the worker timeline, follow a retry across a Python queue and the Node desk, and reproduce both local timing runs.
 
 ![A retried synthetic conversation on the review screen](examples/call_review/reports/calls.png)
+
+## Batch inference and routing decisions
+
+[RouteBench](examples/route_bench/README.md) compares word-based retrieval and two MiniLM variants. Reproduce the CPU measurements and replay a case where a different group of requests changed the routing decision.
+
+![Synthetic routing measurements and one replay](examples/route_bench/reports/decisions.png)

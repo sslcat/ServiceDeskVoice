@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "labels": [
+    "handoff",
+    "hours",
+    "equipment",
+    "expenses",
+    "licenses",
+    "billing",
+    "shipping",
+    "returns",
+    "review"
+  ],
+  "anchors": {
+    "handoff": [
+      "I would like to talk with a human agent",
+      "Please transfer me to a support person",
+      "I need a real representative on the line"
+    ],
+    "hours": [
+      "What time does the office close?",
+      "Which days are you open?",
+      "What are your customer service hours?"
+    ],
+    "equipment": [
+      "I need a replacement for a broken headset",
+      "My external screen is faulty",
+      "Can you fix a broken keyboard?"
+    ],
+    "expenses": [
+      "Submit a travel expense for reimbursement",
+      "The receipt upload on my expense report failed",
+      "Check the status of my business trip claim"
+    ],
+    "licenses": [
+      "I need a license for a design application",
+      "My diagram software subscription has expired",
+      "Request a new seat for the editing program"
+    ],
+    "billing": [
+      "The invoice shows an incorrect amount",
+      "Please send a copy of my invoice",
+      "I was charged twice for my order"
+    ],
+    "shipping": [
+      "The shipment is late and I need tracking",
+      "When will my package arrive?",
+      "Where is the order that was sent to me?"
+    ],
+    "returns": [
+      "I would like to return this order",
+      "How do I get a prepaid return label?",
+      "I need to send the product back for an exchange"
+    ]
+  },
+  "calibration": [
+    {
+      "id": "c001",
+      "text": "Put me through to an operator",
+      "label": "handoff"
+    },
+    {
+      "id": "c002",
+      "text": "Can I speak to a human now?",
+      "label": "handoff"
+    },
+    {
+      "id": "c003",
+      "text": "When can I visit the service counter?",
+      "label": "hours"
+    },
+    {
+      "id": "c004",
+      "text": "Do you open on Sundays?",
+      "label": "hours"
+    },
+    {
+      "id": "c005",
+      "text": "The microphone on my headset is dead",
+      "label": "equipment"
+    },
+    {
+      "id": "c006",
+      "text": "Please exchange my damaged monitor",
+      "label": "equipment"
+    },
+    {
+      "id": "c007",
+      "text": "When will the company pay back my airfare?",
+      "label": "expenses"
+    },
+    {
+      "id": "c008",
+      "text": "Attach a meal receipt to my claim",
+      "label": "expenses"
+    },
+    {
+      "id": "c009",
+      "text": "I need a seat for the design tool",
+      "label": "licenses"
+    },
+    {
+      "id": "c010",
+      "text": "My software license is about to expire",
+      "label": "licenses"
+    },
+    {
+      "id": "c011",
+      "text": "I need a corrected bill",
+      "label": "billing"
+    },
+    {
+      "id": "c012",
+      "text": "Where can I download the customer invoice?",
+      "label": "billing"
+    },
+    {
+      "id": "c013",
+      "text": "My parcel never arrived",
+      "label": "shipping"
+    },
+    {
+      "id": "c014",
+      "text": "I need a delivery estimate",
+      "label": "shipping"
+    },
+    {
+      "id": "c015",
+      "text": "Can I mail my purchase back?",
+      "label": "returns"
+    },
+    {
+      "id": "c016",
+      "text": "Where is the returns form?",
+      "label": "returns"
+    },
+    {
+      "id": "c017",
+      "text": "I have a question",
+      "label": "review"
+    },
+    {
+      "id": "c018",
+      "text": "I need help with my account",
+      "label": "review"
+    },
+    {
+      "id": "c019",
+      "text": "My clock is broken",
+      "label": "review"
+    },
+    {
+      "id": "c020",
+      "text": "The charge and the delivery are both wrong",
+      "label": "review"
+    },
+    {
+      "id": "c021",
+      "text": "Please cancel the meeting",
+      "label": "review"
+    },
+    {
+      "id": "c022",
+      "text": "A general update please",
+      "label": "review"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "e001",
+      "text": "Find me someone to talk to",
+      "label": "handoff"
+    },
+    {
+      "id": "e002",
+      "text": "A live support rep please",
+      "label": "handoff"
+    },
+    {
+      "id": "e003",
+      "text": "Can you connect me with a staff member?",
+      "label": "handoff"
+    },
+    {
+      "id": "e004",
+      "text": "No more bots. I want a person.",
+      "label": "handoff"
+    },
+    {
+      "id": "e005",
+      "text": "Please get an agent to call me",
+      "label": "handoff"
+    },
+    {
+      "id": "e006",
+      "text": "I would prefer to talk with your team directly",
+      "label": "handoff"
+    },
+    {
+      "id": "e007",
+      "text": "Are you still serving people after six?",
+      "label": "hours"
+    },
+    {
+      "id": "e008",
+      "text": "Weekend opening times please",
+      "label": "hours"
+    },
+    {
+      "id": "e009",
+      "text": "How early can I come by?",
+      "label": "hours"
+    },
+    {
+      "id": "e010",
+      "text": "Is the office closed on Mondays?",
+      "label": "hours"
+    },
+    {
+      "id": "e011",
+      "text": "Tell me your normal opening schedule",
+      "label": "hours"
+    },
+    {
+      "id": "e012",
+      "text": "What time will your doors close tonight?",
+      "label": "hours"
+    },
+    {
+      "id": "e013",
+      "text": "I hear static in my headphones",
+      "label": "equipment"
+    },
+    {
+      "id": "e014",
+      "text": "The second display is flickering",
+      "label": "equipment"
+    },
+    {
+      "id": "e015",
+      "text": "The mouse stopped responding",
+      "label": "equipment"
+    },
+    {
+      "id": "e016",
+      "text": "My laptop screen has a crack",
+      "label": "equipment"
+    },
+    {
+      "id": "e017",
+      "text": "Where do I pick up a replacement headset?",
+      "label": "equipment"
+    },
+    {
+      "id": "e018",
+      "text": "My keyboard keys keep sticking",
+      "label": "equipment"
+    },
+    {
+      "id": "e019",
+      "text": "I paid for the taxi to the hotel and want my money back",
+      "label": "expenses"
+    },
+    {
+      "id": "e020",
+      "text": "Travel expense has been pending for a week",
+      "label": "expenses"
+    },
+    {
+      "id": "e021",
+      "text": "Lost my receipt for the team lunch",
+      "label": "expenses"
+    },
+    {
+      "id": "e022",
+      "text": "How do I get a refund for business mileage?",
+      "label": "expenses"
+    },
+    {
+      "id": "e023",
+      "text": "Where should I file charges from my client visit?",
+      "label": "expenses"
+    },
+    {
+      "id": "e024",
+      "text": "I cannot attach my hotel folio to the trip report",
+      "label": "expenses"
+    },
+    {
+      "id": "e025",
+      "text": "Add a user to the graphics package",
+      "label": "licenses"
+    },
+    {
+      "id": "e026",
+      "text": "Our drawing app says it is no longer licensed",
+      "label": "licenses"
+    },
+    {
+      "id": "e027",
+      "text": "Can you renew my editor subscription?",
+      "label": "licenses"
+    },
+    {
+      "id": "e028",
+      "text": "We need ten more simulation tool licenses",
+      "label": "licenses"
+    },
+    {
+      "id": "e029",
+      "text": "Show me how to request paid software access",
+      "label": "licenses"
+    },
+    {
+      "id": "e030",
+      "text": "Where do I get an activation code for my design app?",
+      "label": "licenses"
+    },
+    {
+      "id": "e031",
+      "text": "This month’s bill has an extra item",
+      "label": "billing"
+    },
+    {
+      "id": "e032",
+      "text": "I paid but the statement says overdue",
+      "label": "billing"
+    },
+    {
+      "id": "e033",
+      "text": "Please resend invoice 104",
+      "label": "billing"
+    },
+    {
+      "id": "e034",
+      "text": "Two charges for a single shipment",
+      "label": "billing"
+    },
+    {
+      "id": "e035",
+      "text": "Can I get an itemized copy of my bill?",
+      "label": "billing"
+    },
+    {
+      "id": "e036",
+      "text": "My order total and the invoiced total differ",
+      "label": "billing"
+    },
+    {
+      "id": "e037",
+      "text": "Has the courier picked up the box?",
+      "label": "shipping"
+    },
+    {
+      "id": "e038",
+      "text": "The tracking page has not moved for days",
+      "label": "shipping"
+    },
+    {
+      "id": "e039",
+      "text": "When will my order be delivered?",
+      "label": "shipping"
+    },
+    {
+      "id": "e040",
+      "text": "Where is my freight shipment?",
+      "label": "shipping"
+    },
+    {
+      "id": "e041",
+      "text": "The carrier says the package is delayed",
+      "label": "shipping"
+    },
+    {
+      "id": "e042",
+      "text": "The warehouse sent it last Thursday. Can you trace it?",
+      "label": "shipping"
+    },
+    {
+      "id": "e043",
+      "text": "This is the wrong size. Can I swap it?",
+      "label": "returns"
+    },
+    {
+      "id": "e044",
+      "text": "Take this item back please",
+      "label": "returns"
+    },
+    {
+      "id": "e045",
+      "text": "What is the deadline to return a purchase?",
+      "label": "returns"
+    },
+    {
+      "id": "e046",
+      "text": "Do I pay postage on a return?",
+      "label": "returns"
+    },
+    {
+      "id": "e047",
+      "text": "I need an exchange authorization",
+      "label": "returns"
+    },
+    {
+      "id": "e048",
+      "text": "Where do I drop off a product I no longer want?",
+      "label": "returns"
+    },
+    {
+      "id": "e049",
+      "text": "Could somebody help me with the thing?",
+      "label": "review"
+    },
+    {
+      "id": "e050",
+      "text": "This is confusing",
+      "label": "review"
+    },
+    {
+      "id": "e051",
+      "text": "What is the weather like?",
+      "label": "review"
+    },
+    {
+      "id": "e052",
+      "text": "I want to update my name",
+      "label": "review"
+    },
+    {
+      "id": "e053",
+      "text": "My invoice and my software license are both wrong",
+      "label": "review"
+    },
+    {
+      "id": "e054",
+      "text": "Can I change the color of the website?",
+      "label": "review"
+    },
+    {
+      "id": "e055",
+      "text": "A tracking number and a copy of my bill please",
+      "label": "review"
+    },
+    {
+      "id": "e056",
+      "text": "I do not need a person",
+      "label": "review"
+    },
+    {
+      "id": "e057",
+      "text": "The office is open but I am calling about something else",
+      "label": "review"
+    },
+    {
+      "id": "e058",
+      "text": "Please stop sending me marketing messages",
+      "label": "review"
+    },
+    {
+      "id": "e059",
+      "text": "How much does your service cost?",
+      "label": "review"
+    },
+    {
+      "id": "e060",
+      "text": "My keyboard is fine. I have a different question.",
+      "label": "review"
+    }
+  ]
+}

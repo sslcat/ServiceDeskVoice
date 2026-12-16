@@ -1,0 +1,450 @@
+{
+ "fp32": [
+  {
+   "index": 16,
+   "id": "e056",
+   "label": "review",
+   "text": "I do not need a person",
+   "neighbors": [
+    "e056",
+    "e057",
+    "e049",
+    "e040",
+    "e049",
+    "e004",
+    "e051",
+    "e034"
+   ],
+   "alone": {
+    "top": "handoff",
+    "score": 0.42457666993141174,
+    "margin": 0.18086522817611694,
+    "runner_up": "shipping",
+    "decision": "review"
+   },
+   "together": {
+    "top": "handoff",
+    "score": 0.42457664012908936,
+    "margin": 0.18086521327495575,
+    "runner_up": "shipping",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "handoff",
+    "score": 0.42457664012908936,
+    "margin": 0.18086521327495575,
+    "runner_up": "shipping",
+    "decision": "review"
+   }
+  },
+  {
+   "index": 36,
+   "id": "e021",
+   "label": "expenses",
+   "text": "Lost my receipt for the team lunch",
+   "neighbors": [
+    "e018",
+    "e010",
+    "e017",
+    "e052",
+    "e021",
+    "e045",
+    "e039",
+    "e031"
+   ],
+   "alone": {
+    "top": "expenses",
+    "score": 0.4589025378227234,
+    "margin": 0.03273746371269226,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "together": {
+    "top": "expenses",
+    "score": 0.4589025378227234,
+    "margin": 0.03273743391036987,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "expenses",
+    "score": 0.4589025378227234,
+    "margin": 0.03273743391036987,
+    "runner_up": "returns",
+    "decision": "review"
+   }
+  },
+  {
+   "index": 39,
+   "id": "e031",
+   "label": "billing",
+   "text": "This month’s bill has an extra item",
+   "neighbors": [
+    "e018",
+    "e010",
+    "e017",
+    "e052",
+    "e021",
+    "e045",
+    "e039",
+    "e031"
+   ],
+   "alone": {
+    "top": "billing",
+    "score": 0.4374810755252838,
+    "margin": 0.06810793280601501,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "together": {
+    "top": "billing",
+    "score": 0.4374810457229614,
+    "margin": 0.06810790300369263,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "billing",
+    "score": 0.4374810457229614,
+    "margin": 0.06810790300369263,
+    "runner_up": "returns",
+    "decision": "review"
+   }
+  },
+  {
+   "index": 63,
+   "id": "e056",
+   "label": "review",
+   "text": "I do not need a person",
+   "neighbors": [
+    "e060",
+    "e044",
+    "e025",
+    "e028",
+    "e036",
+    "e058",
+    "e040",
+    "e056"
+   ],
+   "alone": {
+    "top": "handoff",
+    "score": 0.42457666993141174,
+    "margin": 0.18086522817611694,
+    "runner_up": "shipping",
+    "decision": "review"
+   },
+   "together": {
+    "top": "handoff",
+    "score": 0.42457664012908936,
+    "margin": 0.18086521327495575,
+    "runner_up": "shipping",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "handoff",
+    "score": 0.42457664012908936,
+    "margin": 0.18086521327495575,
+    "runner_up": "shipping",
+    "decision": "review"
+   }
+  },
+  {
+   "index": 97,
+   "id": "e046",
+   "label": "returns",
+   "text": "Do I pay postage on a return?",
+   "neighbors": [
+    "e014",
+    "e046",
+    "e032",
+    "e032",
+    "e006",
+    "e037",
+    "e052",
+    "e012"
+   ],
+   "alone": {
+    "top": "expenses",
+    "score": 0.4655416011810303,
+    "margin": 0.011551469564437866,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "together": {
+    "top": "expenses",
+    "score": 0.4655415415763855,
+    "margin": 0.011551350355148315,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "expenses",
+    "score": 0.4655415415763855,
+    "margin": 0.011551350355148315,
+    "runner_up": "returns",
+    "decision": "review"
+   }
+  },
+  {
+   "index": 119,
+   "id": "e046",
+   "label": "returns",
+   "text": "Do I pay postage on a return?",
+   "neighbors": [
+    "e043",
+    "e022",
+    "e008",
+    "e006",
+    "e035",
+    "e003",
+    "e016",
+    "e046"
+   ],
+   "alone": {
+    "top": "expenses",
+    "score": 0.4655416011810303,
+    "margin": 0.011551469564437866,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "together": {
+    "top": "expenses",
+    "score": 0.4655415415763855,
+    "margin": 0.011551350355148315,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "expenses",
+    "score": 0.4655415415763855,
+    "margin": 0.011551350355148315,
+    "runner_up": "returns",
+    "decision": "review"
+   }
+  }
+ ],
+ "int8": [
+  {
+   "index": 16,
+   "id": "e056",
+   "label": "review",
+   "text": "I do not need a person",
+   "neighbors": [
+    "e056",
+    "e057",
+    "e049",
+    "e040",
+    "e049",
+    "e004",
+    "e051",
+    "e034"
+   ],
+   "alone": {
+    "top": "handoff",
+    "score": 0.4540807604789734,
+    "margin": 0.20461885631084442,
+    "runner_up": "billing",
+    "decision": "handoff"
+   },
+   "together": {
+    "top": "handoff",
+    "score": 0.4411603808403015,
+    "margin": 0.21312566101551056,
+    "runner_up": "billing",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "handoff",
+    "score": 0.4540807604789734,
+    "margin": 0.20461884140968323,
+    "runner_up": "billing",
+    "decision": "handoff"
+   }
+  },
+  {
+   "index": 36,
+   "id": "e021",
+   "label": "expenses",
+   "text": "Lost my receipt for the team lunch",
+   "neighbors": [
+    "e018",
+    "e010",
+    "e017",
+    "e052",
+    "e021",
+    "e045",
+    "e039",
+    "e031"
+   ],
+   "alone": {
+    "top": "expenses",
+    "score": 0.4675183594226837,
+    "margin": 0.04335138201713562,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "together": {
+    "top": "expenses",
+    "score": 0.46968287229537964,
+    "margin": 0.055032968521118164,
+    "runner_up": "returns",
+    "decision": "expenses"
+   },
+   "identical": {
+    "top": "expenses",
+    "score": 0.46751832962036133,
+    "margin": 0.04335135221481323,
+    "runner_up": "returns",
+    "decision": "review"
+   }
+  },
+  {
+   "index": 39,
+   "id": "e031",
+   "label": "billing",
+   "text": "This month’s bill has an extra item",
+   "neighbors": [
+    "e018",
+    "e010",
+    "e017",
+    "e052",
+    "e021",
+    "e045",
+    "e039",
+    "e031"
+   ],
+   "alone": {
+    "top": "billing",
+    "score": 0.4337649345397949,
+    "margin": 0.06949746608734131,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "together": {
+    "top": "billing",
+    "score": 0.45560523867607117,
+    "margin": 0.09280344843864441,
+    "runner_up": "returns",
+    "decision": "billing"
+   },
+   "identical": {
+    "top": "billing",
+    "score": 0.4337649941444397,
+    "margin": 0.0694974958896637,
+    "runner_up": "returns",
+    "decision": "review"
+   }
+  },
+  {
+   "index": 63,
+   "id": "e056",
+   "label": "review",
+   "text": "I do not need a person",
+   "neighbors": [
+    "e060",
+    "e044",
+    "e025",
+    "e028",
+    "e036",
+    "e058",
+    "e040",
+    "e056"
+   ],
+   "alone": {
+    "top": "handoff",
+    "score": 0.4540807604789734,
+    "margin": 0.20461885631084442,
+    "runner_up": "billing",
+    "decision": "handoff"
+   },
+   "together": {
+    "top": "handoff",
+    "score": 0.4390237033367157,
+    "margin": 0.2067052721977234,
+    "runner_up": "billing",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "handoff",
+    "score": 0.4540807604789734,
+    "margin": 0.20461884140968323,
+    "runner_up": "billing",
+    "decision": "handoff"
+   }
+  },
+  {
+   "index": 97,
+   "id": "e046",
+   "label": "returns",
+   "text": "Do I pay postage on a return?",
+   "neighbors": [
+    "e014",
+    "e046",
+    "e032",
+    "e032",
+    "e006",
+    "e037",
+    "e052",
+    "e012"
+   ],
+   "alone": {
+    "top": "expenses",
+    "score": 0.4769439101219177,
+    "margin": 0.056241512298583984,
+    "runner_up": "returns",
+    "decision": "expenses"
+   },
+   "together": {
+    "top": "expenses",
+    "score": 0.4674220085144043,
+    "margin": 0.041403770446777344,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "expenses",
+    "score": 0.4769439101219177,
+    "margin": 0.056241512298583984,
+    "runner_up": "returns",
+    "decision": "expenses"
+   }
+  },
+  {
+   "index": 119,
+   "id": "e046",
+   "label": "returns",
+   "text": "Do I pay postage on a return?",
+   "neighbors": [
+    "e043",
+    "e022",
+    "e008",
+    "e006",
+    "e035",
+    "e003",
+    "e016",
+    "e046"
+   ],
+   "alone": {
+    "top": "expenses",
+    "score": 0.4769439101219177,
+    "margin": 0.056241512298583984,
+    "runner_up": "returns",
+    "decision": "expenses"
+   },
+   "together": {
+    "top": "expenses",
+    "score": 0.46248847246170044,
+    "margin": 0.04026216268539429,
+    "runner_up": "returns",
+    "decision": "review"
+   },
+   "identical": {
+    "top": "expenses",
+    "score": 0.4769439101219177,
+    "margin": 0.056241512298583984,
+    "runner_up": "returns",
+    "decision": "expenses"
+   }
+  }
+ ]
+}

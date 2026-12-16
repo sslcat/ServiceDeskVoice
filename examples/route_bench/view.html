@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>RouteBench · Decision review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+:root{font:15px/1.45 system-ui,-apple-system,sans-serif;--ink:#162d40;--slate:#496174;--line:#d9e2ea;--blue:#14628b;--teal:#147962;--amber:#a65420;color:var(--ink);background:#f3f6f9}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+main,header>div{width:min(1180px,93%);margin:auto}
+header{background:#132f42;color:white}
+header>div,.row,.line,.metrics,.controls,.status,.legend{display:flex;align-items:center;gap:15px}
+header>div,.row,.line,.status{justify-content:space-between}
+header>div{min-height:61px}
+.brand{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:24px;display:flex;gap:3px;align-items:flex-end}
+.logo i{height:37%;width:5px;background:#79d5c3;border-radius:2px}
+.logo i:nth-child(2){height:100%}
+.logo i:nth-child(3){height:72%}
+.context{font-size:14px;color:#d1dce4}
+main{padding:22px 0 32px}
+h1{font-size:31px;letter-spacing:-.7px;margin-bottom:3px}
+h2{font-size:18px}
+p,small{color:var(--slate)}
+button,select{font:inherit;font-weight:500;color:#27415a;background:white;cursor:pointer;border:1px solid #bbcbd5;padding:6px 12px;border-radius:7px}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+button:focus-visible,select:focus-visible{outline:3px solid #df8d2d}
+.controls{gap:6px}
+.metrics{margin:20px 0;gap:15px}
+section,.metric{background:white;border:1px solid var(--line);border-radius:11px}
+.metric{flex:1;padding:14px 18px;color:var(--slate);font-weight:500}
+.metric b{display:block;color:var(--ink);font-size:27px;line-height:1.4;letter-spacing:-.3px}
+small{font-size:13px}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:stretch}
+section{padding:18px 21px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:right;white-space:nowrap;border-bottom:1px solid #e5edf0;padding:10px 5px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:var(--slate)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:first-child{font-weight:600}
+caption{text-align:left;color:var(--slate);font-size:14px;margin-top:4px}
+tr:last-child td{border:none}
+tbody tr:hover{background:#f4f9fb}
+.breakdown{display:flex;border-radius:4px;overflow:hidden;background:#e6ebef;height:11px;min-width:84px}
+.good{background:var(--teal)}.hold{background:#bfcedd}.bad{background:#cf6e36}
+.alert{color:#a14110}
+.legend{font-size:12px;padding-top:9px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.track{height:11px;width:100%;background:#e9eff6;border-radius:3px;overflow:hidden}
+.bar{height:100%;background:var(--blue)}
+.quant{background:#75549c}
+.mini{font-size:13px;color:var(--slate);margin-top:10px}
+.inspect{margin-top:18px}
+.preview{display:grid;grid-template-columns:1.1fr 1fr;gap:25px;align-items:center}
+.quote{font-size:21px;line-height:1.38;font-weight:500;letter-spacing:-.3px;margin:13px 0}
+.muted{font-size:13px;color:var(--slate)}
+.mono{font:14px ui-monospace,Consolas,monospace}
+.flag{color:#973c12;background:#fff2e8;font-weight:600;padding:3px 7px;border-radius:6px;font-size:13px}
+footer{margin-top:16px;font-size:13px;color:var(--slate)}
+.scroller{overflow:auto}
+.right{min-width:110px}
+strong{font-weight:650}
+@media(max-width:930px){.panes,.preview{grid-template-columns:1fr}.metrics{display:grid;grid-template-columns:1fr 1fr}.row,.line{flex-wrap:wrap}.context{font-size:11px}.quote{font-size:18px}.metric b{font-size:25px}.right{min-width:72px}}
+@media(max-width:600px){main{padding-top:16px}.metrics{gap:8px}.metric{padding:11px 10px}section{padding:12px 13px}.metric b{font-size:23px}header>div{gap:12px}.context{text-align:right;max-width:50%}h1{font-size:24px}td,th{font-size:12px}.breakdown{min-width:48px}.right{min-width:42px}.preview{gap:5px}.metric,small{font-size:12px}.flag{font-size:11px}.legend{gap:8px}.line,.row{gap:7px}select{font-size:13px}p{font-size:14px}}
+</style>
+<header><div><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>RouteBench</div><span class="context">Service Desk Voice &nbsp; / &nbsp; MiniLM &nbsp; / &nbsp; CPU</span></div></header>
+<main>
+<div class="row"><div><h1>What changes when requests share a batch?</h1><p>Routing decisions, human review and response time on synthetic support messages.</p></div>
+<div class="controls"><button id="first" aria-pressed="true">First run</button><button id="repeat" aria-pressed="false">Repeat</button></div></div>
+<div id="state" role="status">Reading measured results…</div>
+<div class="metrics" id="metrics"></div>
+<div class="panes">
+<section>
+<h2>Decision quality</h2>
+<div class="scroller"><table><caption>Individually encoded requests, including 12 review cases</caption>
+<thead><tr><th>Method</th><th>Correct</th><th>Wrong route</th><th>Deferred</th><th>Mix</th></tr></thead><tbody id="quality"></tbody>
+</table></div>
+<div class="legend"><span><i class="good"></i>Correct</span><span><i class="hold"></i>Unnecessary review</span><span><i class="bad"></i>Wrong route</span></div>
+<p class="mini">A correct decision can be a referral to a person. The two encoders tie on total correct while making different mistakes.</p>
+</section>
+<section>
+<div class="line"><h2>Serving performance</h2><select id="conc" aria-label="Concurrent clients"><option value="8">8 clients</option><option value="1">1 client</option></select></div>
+<div class="scroller"><table><thead><tr><th>Model</th><th>Batch cap</th><th>Req/s</th><th class="right">Rate</th><th>p95 ms</th></tr></thead><tbody id="service"></tbody></table></div>
+<p class="mini">120 measured requests per row. Latency includes waiting, tokenization, model execution and routing.</p>
+</section>
+</div>
+<section class="inspect">
+<div class="line"><h2>Replay a changed decision</h2><select aria-label="Request number" id="case"></select></div>
+<div class="preview">
+<div><div class="quote" id="prompt"></div><p id="expected"></p>
+<p id="group" class="mini"></p></div>
+<div class="scroller"><table><thead><tr><th>INT8 input</th><th>Decision</th><th>Top score</th><th>Lead</th></tr></thead><tbody id="detail"></tbody></table></div>
+</div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+const id=name=>document.getElementById(name)
+function node(tag,text='',style=''){
+  const r=document.createElement(tag)
+  r.textContent=text
+  r.className=style
+  return r
+}
+function row(table,fields){
+  const r=node('tr')
+  for(const field of fields){
+    const c=node('td')
+    c.append(field)
+    r.append(c)
+  }
+  id(table).append(r)
+}
+const fmt={lexical:'TF-IDF',fp32:'FP32',int8:'INT8'}
+let run,repeat,probe,current
+function drill(){
+  const r=probe.int8[Number(id('case').value)]
+  id('prompt').textContent='“'+r.text+'”'
+  id('expected').textContent='Expected action · '+r.label
+  id('group').textContent='Original group · '+r.neighbors.join('  ')
+  id('detail').replaceChildren()
+  for(const [field,caption] of [['alone','Alone'],['together','Mixed batch'],['identical','Same input × 8']]){
+    const d=r[field]
+    row('detail',[caption,node('span',d.decision,d.decision!==r.label?'flag':''),d.score.toFixed(3),d.margin.toFixed(3)])
+  }
+}
+function serve(){
+  id('service').replaceChildren()
+  const entries=['fp32','int8'].flatMap(m=>current.service[m].filter(x=>x.concurrency===Number(id('conc').value)).map(r=>[m,r]))
+  const maximum=Math.max(...entries.map(([,r])=>r.requests_per_second))
+  for(const [m,r] of entries){
+    const bar=node('div','',m==='fp32'?'bar':'bar quant')
+    bar.style.width=(r.requests_per_second*100/maximum)+'%'
+    const track=node('div','','track')
+    track.append(bar)
+    row('service',[fmt[m],r.limit,r.requests_per_second.toFixed(1),track,r.latency_ms.p95.toFixed(2)])
+  }
+}
+function render(data){
+  current=data
+  id('first').setAttribute('aria-pressed',String(data===run))
+  id('repeat').setAttribute('aria-pressed',String(data===repeat))
+  id('metrics').replaceChildren()
+  const get=m=>data.service[m].find(x=>x.concurrency===8&&x.limit===8)
+  const q=data.quality
+  const measures=[
+    ['Evaluation set',q.fp32.evaluation.total,'8 intents and review'],
+    ['Smaller model file',((1-q.int8.file_bytes/q.fp32.file_bytes)*100).toFixed(1)+'%','INT8 compared with FP32'],
+    ['FP32 changes',get('fp32').changed_from_single.length+' / 120','Eight clients, cap of eight'],
+    ['INT8 changes',get('int8').changed_from_single.length+' / 120','Eight clients, cap of eight']
+  ]
+  for(const [label,value,extra] of measures){
+    const card=node('div',label,'metric')
+    card.append(node('b',value),node('small',extra))
+    id('metrics').append(card)
+  }
+  id('quality').replaceChildren()
+  for(const m of ['lexical','fp32','int8']){
+    const r=q[m].evaluation
+    const breakdown=node('div','','breakdown')
+    for(const [count,style] of [[r.correct,'good'],[r.unnecessary_reviews,'hold'],[r.wrong_routes,'bad']]){
+      const fill=node('span','',style)
+      fill.style.width=(count*100/r.total)+'%'
+      breakdown.append(fill)
+    }
+    row('quality',[fmt[m],r.correct,node('span',r.wrong_routes,'alert'),r.unnecessary_reviews,breakdown])
+  }
+  serve()
+  id('foot').textContent=data.host.cpu+'   ·   ONNX Runtime '+data.host.packages.onnxruntime+'   ·   Two inference threads   ·   Replay uses the original first-run groups in both views.'
+}
+async function load(){
+  const files=['run','repeat','probe']
+  const reports=await Promise.all(files.map(async path=>{
+    const response=await fetch('/'+path+'.json')
+    if(!response.ok)throw Error()
+    return response.json()
+  }))
+  ;[run,repeat,probe]=reports
+  for(const [i,r] of probe.int8.entries()){
+    const op=node('option','Request '+(r.index+1)+' · '+r.id)
+    op.value=i
+    id('case').append(op)
+  }
+  id('case').onchange=drill
+  id('conc').onchange=serve
+  id('first').onclick=()=>render(run)
+  id('repeat').onclick=()=>render(repeat)
+  render(run)
+  drill()
+  id('state').textContent=''
+}
+load().catch(()=>id('state').textContent='Missing data. Serve the three archived reports with show.py and reload.')
+</script>
+</html>
