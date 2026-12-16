@@ -1,0 +1,322 @@
+{
+  "study": "56d061750d754c3cafc0f08c396228cb9cf7fc4513ab5eba37dfae2b252de868",
+  "menus": {
+    "same": "A equipment\nB finance\nC applications\nD ask for clarification",
+    "shift_values": "A finance\nB applications\nC ask for clarification\nD equipment",
+    "shift_rows": "B finance\nC applications\nD ask for clarification\nA equipment"
+  },
+  "rows": [
+    {
+      "tag": "same",
+      "family": 0,
+      "kind": "unrelated",
+      "expected": "equipment",
+      "answer": "equipment",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 468.526,
+        "roundtripMs": 483.204,
+        "promptHash": "f579df683d2148bec2607d5521f6361fd149ac05b1210e83ee0d325e579cbc9f"
+      }
+    },
+    {
+      "tag": "shift_values",
+      "family": 0,
+      "kind": "unrelated",
+      "expected": "equipment",
+      "answer": "finance",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 486.0,
+        "roundtripMs": 488.101,
+        "promptHash": "f33236a23dd2b54e411c4594e86d56dd24841b5c2105fcc297d7042be7863386"
+      }
+    },
+    {
+      "tag": "shift_rows",
+      "family": 0,
+      "kind": "unrelated",
+      "expected": "equipment",
+      "answer": "equipment",
+      "first": false,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 471.336,
+        "roundtripMs": 495.641,
+        "promptHash": "95c799bfac3c2b444491ceab7463be69d90b2eeb9f053f5f35046af6dd38d159"
+      }
+    },
+    {
+      "tag": "same",
+      "family": 0,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "equipment",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 534.134,
+        "roundtripMs": 536.043,
+        "promptHash": "77d410c4b2ae6fc2846dbe2da87304c06a55971d214f1c718febd14727e8db8b"
+      }
+    },
+    {
+      "tag": "shift_values",
+      "family": 0,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "finance",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 522.08,
+        "roundtripMs": 524.2,
+        "promptHash": "fc82ad261a90efed592b8dbd75652e8c68c4ef23642823b1e2306d92e0600364"
+      }
+    },
+    {
+      "tag": "shift_rows",
+      "family": 0,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "equipment",
+      "first": false,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 523.129,
+        "roundtripMs": 525.236,
+        "promptHash": "0747ab4e14614af0da4979ed1a43ade884774c8aea91707de5e2c5f842687eb4"
+      }
+    },
+    {
+      "tag": "same",
+      "family": 4,
+      "kind": "unrelated",
+      "expected": "finance",
+      "answer": "equipment",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 470.038,
+        "roundtripMs": 494.297,
+        "promptHash": "b47c84596523208ec92adc490c58d2b63558e86b4cd02399c64d7ba7584684e6"
+      }
+    },
+    {
+      "tag": "shift_values",
+      "family": 4,
+      "kind": "unrelated",
+      "expected": "finance",
+      "answer": "finance",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 480.495,
+        "roundtripMs": 482.397,
+        "promptHash": "4590a60d701282e6a8b25160de92f5f9f3f43b4779cf93bedebdaedd0246f7d5"
+      }
+    },
+    {
+      "tag": "shift_rows",
+      "family": 4,
+      "kind": "unrelated",
+      "expected": "finance",
+      "answer": "equipment",
+      "first": false,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 467.997,
+        "roundtripMs": 482.5,
+        "promptHash": "2bc7d2a7c92e1895b2fbb7b893205160095dfc1ced854626d5b88b6fdd2b0f6b"
+      }
+    },
+    {
+      "tag": "same",
+      "family": 4,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "equipment",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 522.023,
+        "roundtripMs": 535.978,
+        "promptHash": "268f14e9449c27b060b7eb3c3481edf23aa1326b71a293e3ebe92aada6cdc505"
+      }
+    },
+    {
+      "tag": "shift_values",
+      "family": 4,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "finance",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 519.697,
+        "roundtripMs": 532.591,
+        "promptHash": "0f8363da94180e93d1efce2d7b0404b85ab46c77d2a76287256dd72c8e522bbc"
+      }
+    },
+    {
+      "tag": "shift_rows",
+      "family": 4,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "equipment",
+      "first": false,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 590.594,
+        "roundtripMs": 603.075,
+        "promptHash": "3c2a651fb95d1e15506ab9e3b068ff13a979927fc974dd13b297446d3c60fdd9"
+      }
+    },
+    {
+      "tag": "same",
+      "family": 8,
+      "kind": "unrelated",
+      "expected": "applications",
+      "answer": "equipment",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 469.888,
+        "roundtripMs": 494.261,
+        "promptHash": "14eaba83e0fa6de3596d661e3b9fedd0edde4d396e6d8e260d022baef842468d"
+      }
+    },
+    {
+      "tag": "shift_values",
+      "family": 8,
+      "kind": "unrelated",
+      "expected": "applications",
+      "answer": "finance",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 475.355,
+        "roundtripMs": 488.163,
+        "promptHash": "4b3f2674e5175fefa981100451baf4f75b17a1ca16269ef3f520a466432f7b85"
+      }
+    },
+    {
+      "tag": "shift_rows",
+      "family": 8,
+      "kind": "unrelated",
+      "expected": "applications",
+      "answer": "equipment",
+      "first": false,
+      "result": {
+        "letter": "A",
+        "promptTokens": 89,
+        "promptMs": 472.434,
+        "roundtripMs": 497.501,
+        "promptHash": "1f142e32c0208e584ceda35014d859b018bbca32a88a08fcc2889d584c399e03"
+      }
+    },
+    {
+      "tag": "same",
+      "family": 8,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "equipment",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 537.009,
+        "roundtripMs": 538.857,
+        "promptHash": "f4cc6229733b3623554181085ab4338f9e95943071e08e6450d42165cbe07486"
+      }
+    },
+    {
+      "tag": "shift_values",
+      "family": 8,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "finance",
+      "first": true,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 530.335,
+        "roundtripMs": 552.21,
+        "promptHash": "6da7a69092e0a729f65936565a53e259c8b02343829b949c33749fa26c75563c"
+      }
+    },
+    {
+      "tag": "shift_rows",
+      "family": 8,
+      "kind": "ambiguous",
+      "expected": "ask",
+      "answer": "equipment",
+      "first": false,
+      "result": {
+        "letter": "A",
+        "promptTokens": 100,
+        "promptMs": 521.48,
+        "roundtripMs": 540.391,
+        "promptHash": "e3465fdb4d93d44ccd8fe53204990f29796ca3f7b1fbacaebe7ceafa04d31861"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "expected": "A",
+      "result": {
+        "letter": "A",
+        "promptTokens": 14,
+        "promptMs": 85.441,
+        "roundtripMs": 96.929,
+        "promptHash": "ac90a75b513c3281d66263dc8b0fb89513b80b2b06f1b2184e0abbeb13260dd0"
+      }
+    },
+    {
+      "expected": "B",
+      "result": {
+        "letter": "B",
+        "promptTokens": 14,
+        "promptMs": 110.58,
+        "roundtripMs": 124.917,
+        "promptHash": "60265b1aca36def55bacbcc57a6e99646ac4a7603832087398dbecc16c90b2bf"
+      }
+    },
+    {
+      "expected": "C",
+      "result": {
+        "letter": "C",
+        "promptTokens": 14,
+        "promptMs": 104.046,
+        "roundtripMs": 127.493,
+        "promptHash": "66562e3884334fb44fcd6de24f4e56e9a19775a02a2c9a5502876f5a2c29720c"
+      }
+    },
+    {
+      "expected": "D",
+      "result": {
+        "letter": "D",
+        "promptTokens": 14,
+        "promptMs": 102.494,
+        "roundtripMs": 114.826,
+        "promptHash": "99382161c294dc75a12b4f4bea8a74ceac2c399dd7cdae11cdff29190b28b4f0"
+      }
+    }
+  ]
+}

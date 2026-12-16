@@ -8,6 +8,8 @@ The demo sends one invented request through the existing Node service. A Python 
 
 The [two-workspace workshop](PARTNER.md) tests what happens when a second team reuses the first team’s ticket identifiers and has a different queue policy. It includes an executable rollout check and a deliberately wrong mapping.
 
+[Relay](relay/README.md) extends this experiment with a TypeScript SDK, evidence checks across restarts and an optional local model comparison. Its tools and database tables are separate from the original three-tool demo.
+
 ## Try it
 
 Use Node 24, uv and Python 3.12 with SQLite FTS5. From this directory run

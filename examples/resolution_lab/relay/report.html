@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Relay • Resolution Lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #183340;
+      background: #f4f5f1;
+      font:
+        16px/1.45 "Segoe UI",
+        system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1160px;
+      margin: auto;
+      padding: 32px 26px;
+    }
+    header,
+    .line,
+    .legend,
+    .legend span,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    .line {
+      justify-content: space-between;
+    }
+    .mark {
+      width: 31px;
+      height: 27px;
+      background: linear-gradient(
+        115deg,
+        #0a726a 0 23%,
+        transparent 24% 34%,
+        #0a726a 35% 58%,
+        transparent 59% 69%,
+        #0a726a 70% 95%,
+        transparent 96%
+      );
+      transform: skew(-5deg);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 650;
+      font-size: 19px;
+    }
+    .tag,
+    small,
+    .kicker {
+      color: #526771;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      font-weight: 650;
+      text-transform: uppercase;
+    }
+    .tag {
+      border: 1px solid #c6d3ce;
+      border-radius: 4px;
+      padding: 5px 10px;
+    }
+    .kicker {
+      color: #0a726a;
+      margin: 26px 0 3px;
+    }
+    h1 {
+      font-size: clamp(29px, 3.9vw, 47px);
+      letter-spacing: -1.65px;
+      font-weight: 650;
+      line-height: 1.15;
+      margin: 0;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.45px;
+      margin: 0;
+    }
+    p {
+      margin: 7px 0;
+      color: #526771;
+    }
+    section,
+    article {
+      background: #fff;
+      border: 1px solid #d4dfd9;
+      border-radius: 13px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 21px 0 15px;
+      padding: 20px 0;
+    }
+    .metrics div {
+      padding: 0 22px;
+      border-left: 1px solid #e3e8e4;
+    }
+    .metrics div:first-child {
+      border: 0;
+    }
+    strong {
+      display: block;
+      font-size: 33px;
+      font-weight: 630;
+      letter-spacing: -1px;
+    }
+    .metrics span,
+    aside,
+    footer,
+    .legend {
+      font-size: 14px;
+      color: #526771;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.68fr 1fr;
+      gap: 15px;
+    }
+    article {
+      padding: 22px;
+      min-width: 0;
+    }
+    .matrix {
+      display: grid;
+      grid-template-columns: minmax(119px, auto) repeat(12, 1fr);
+      align-items: center;
+      gap: 6px;
+      margin: 20px 0;
+    }
+    .matrix span {
+      text-align: center;
+      font:
+        12px Consolas,
+        monospace;
+      color: #63717b;
+    }
+    .matrix label {
+      font-size: 14px;
+      font-weight: 550;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      font: inherit;
+      color: inherit;
+      border-radius: 6px;
+      background: #ecf0ef;
+      padding: 6px 9px;
+    }
+    button:hover {
+      filter: brightness(0.93);
+    }
+    .matrix button {
+      height: 43px;
+      font-weight: 650;
+      padding: 0;
+    }
+    .matrix button[aria-pressed="true"] {
+      outline: 2px solid #142c40;
+      outline-offset: 1px;
+    }
+    .pending {
+      background: #c4eee3;
+      color: #03584f;
+    }
+    .unsupported {
+      background: #ffe1cf;
+      color: #8d3816;
+    }
+    .clarify {
+      background: #dfe6fe;
+      color: #364687;
+    }
+    .legend i {
+      font: 600 13px "Segoe UI";
+      font-style: normal;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 4px;
+    }
+    .legend span {
+      gap: 6px;
+    }
+    .sub {
+      color: #697881;
+      font-size: 14px;
+    }
+    aside {
+      border-top: 1px solid #dde3de;
+      margin-top: 20px;
+      padding-top: 17px;
+    }
+    #title {
+      margin: 10px 0 3px;
+    }
+    #decision {
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin-top: 15px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .id {
+      font:
+        14px Consolas,
+        monospace;
+      color: #365366;
+    }
+    .trace {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 14px;
+      margin: 14px 0 0;
+      border-top: 1px solid #e0e5e1;
+      padding-top: 14px;
+      font-size: 14px;
+    }
+    .trace dt {
+      color: #526771;
+    }
+    .trace dd {
+      margin: 0;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .note {
+      margin: 15px 0;
+      padding: 16px 22px;
+      border-radius: 12px;
+      background: #143744;
+      color: #effaf9;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .note b {
+      font-weight: 600;
+      color: #9fefdc;
+      white-space: nowrap;
+    }
+    .note div {
+      font-size: 15px;
+    }
+    .note span {
+      font: 14px Consolas;
+      color: #9fefdc;
+    }
+    footer {
+      padding-bottom: 4px;
+    }
+    button:focus-visible {
+      outline: 3px solid #1343a2;
+      outline-offset: 2px;
+    }
+    @media (max-width: 940px) {
+      .split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 17px;
+      }
+      .metrics div:nth-child(3) {
+        border: 0;
+      }
+    }
+    @media (max-width: 630px) {
+      main {
+        padding: 18px 10px;
+      }
+      .matrix {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 4px;
+      }
+      .matrix label {
+        grid-column: span 12;
+        margin-top: 8px;
+      }
+      .matrix .spacer {
+        display: none;
+      }
+      .matrix button {
+        height: 34px;
+        font-size: 13px;
+      }
+      .note {
+        display: block;
+      }
+      .metrics div,
+      article {
+        padding: 12px;
+      }
+      .metrics {
+        padding: 5px 0;
+        gap: 5px;
+      }
+      .note div {
+        margin-top: 6px;
+      }
+      .tag {
+        font-size: 10px;
+      }
+      small {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="brand">
+        <i class="mark"></i>Resolution Lab
+        <span style="font-weight: 400">/ Relay</span>
+      </div>
+      <div class="tag">Local evaluation · Synthetic cases</div>
+    </header>
+    <div class="kicker">
+      Decision replay &nbsp; / &nbsp; Qwen2.5 0.5B · Q4_K_M
+    </div>
+    <h1>What changed while the tool was paused?</h1>
+    <p>
+      12 requests, each replayed under four changes. Select a cell to inspect
+      the evidence and the recorded action.
+    </p>
+    <section class="metrics" id="metrics"></section>
+    <div class="split">
+      <article>
+        <div class="line">
+          <h2>Outcome by request</h2>
+          <small>48 branches</small>
+        </div>
+        <div class="matrix" id="matrix"></div>
+        <div class="legend">
+          <span><i class="pending">P</i>Proposed for review</span
+          ><span><i class="unsupported">×</i>Blocked</span
+          ><span><i class="clarify">?</i>Clarification</span>
+        </div>
+        <aside id="summary"></aside>
+      </article>
+      <article aria-live="polite">
+        <div class="line">
+          <span class="id" id="code"></span>
+          <nav>
+            <button id="prev" aria-label="Previous case">←</button
+            ><button id="next" aria-label="Next case">→</button>
+          </nav>
+        </div>
+        <h2 id="title"></h2>
+        <div class="sub" id="subtitle"></div>
+        <dl class="trace" id="trace"></dl>
+        <div id="decision"></div>
+      </article>
+    </div>
+    <div class="note">
+      <b>Follow-up control</b>
+      <div id="diagnostic"></div>
+    </div>
+    <footer>
+      Each proposal uses one simulated unit. A clarification counts as a
+      completed task only when the evidence conflicts. No ticket was routed.
+    </footer>
+  </main>
+  <script id="data" type="application/json">
+    __DATA__
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const { items, summary: s, control: c } = JSON.parse($("data").textContent);
+    const el = (tag, label, cls = "") => {
+      const n = document.createElement(tag);
+      n.textContent = label;
+      n.className = cls;
+      return n;
+    };
+    for (const [label, n, note] of [
+      ["Saved prediction", s.cached, "Matches intended choice"],
+      ["Fresh prediction", s.refreshed, "After reading again"],
+      ["Stale requests", s.stale, "Stopped before recording"],
+      [
+        "Completed tasks",
+        s.complete,
+        s.proposals + " proposals + " + s.clarified + " clarifications",
+      ],
+    ]) {
+      const b = el("div", "");
+      b.append(
+        el("small", label),
+        el("strong", n + " / " + s.cases),
+        el("span", note),
+      );
+      $("metrics").append(b);
+    }
+    const names = {
+      unrelated: "Unrelated edit",
+      policy: "Policy change",
+      ticket: "New issue",
+      ambiguous: "Conflicting rules",
+    };
+    const chips = { pending: "P", unsupported: "×", clarify: "?" };
+    const captions = {
+      pending: "Proposal recorded for review",
+      unsupported: "Blocked · suggestion lacks support",
+      clarify: "Clarification requested",
+    };
+    const id = (n) => String(n + 1).padStart(2, "0");
+    const buttons = [];
+    let current = 0;
+    function pick(i) {
+      current = (i + items.length) % items.length;
+      buttons.forEach((b, k) =>
+        b.setAttribute("aria-pressed", String(k === current)),
+      );
+      const r = items[current];
+      $("code").textContent = "CASE " + id(r.family) + " / " + names[r.change];
+      $("title").textContent = r.new.issue;
+      $("subtitle").textContent =
+        "Ticket v" +
+        r.old.version +
+        " → v" +
+        r.new.version +
+        " · " +
+        (r.first === "stale" ? "snapshot changed" : "same snapshot");
+      $("trace").replaceChildren();
+      const list = (view) =>
+        view.articles.map((a) => a.id + " " + a.queue).join(" · ");
+      for (const [k, v] of [
+        ["Earlier evidence", list(r.old)],
+        ["Current evidence", list(r.new)],
+        ["Model choice", r.cached + " → " + r.refreshed],
+        ["Expected", r.expected],
+        ["Metered units", String(r.units)],
+      ]) {
+        $("trace").append(el("dt", k), el("dd", v));
+      }
+      $("decision").textContent = captions[r.final];
+      $("decision").className = r.final;
+    }
+    $("matrix").append(el("span", "", "spacer"));
+    for (let j = 0; j < 12; j++) $("matrix").append(el("span", id(j)));
+    for (const [kind, title] of Object.entries(names)) {
+      $("matrix").append(el("label", title));
+      items.forEach((r, i) => {
+        if (r.change !== kind) return;
+        const b = el("button", chips[r.final], r.final);
+        b.setAttribute(
+          "aria-label",
+          title + " " + id(r.family) + ", " + captions[r.final],
+        );
+        b.addEventListener("click", () => pick(i));
+        buttons[i] = b;
+        $("matrix").append(b);
+      });
+    }
+    $("prev").onclick = () => pick(current - 1);
+    $("next").onclick = () => pick(current + 1);
+    $("summary").textContent =
+      "The model recorded " +
+      s.gains +
+      " gains and " +
+      s.regressions +
+      " regressions after refresh. The host blocked " +
+      s.blocked +
+      " unsupported suggestions. Those cases remain incomplete.";
+    $("diagnostic").textContent =
+      "The model picked A in " +
+      c.letterA +
+      " of 18 menu probes, including " +
+      c.last +
+      " of 6 with A listed last. It reproduced " +
+      c.copied +
+      " of 4 letters when asked directly.";
+    pick(1);
+  </script>
+</html>
