@@ -1,0 +1,47 @@
+// Optional browser smoke test. Requires Playwright and a local Chrome installation.
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+async function run(){
+  const url = new URL(process.argv[2] || 'http://127.0.0.1:4371')
+  assert.equal(url.hostname,'127.0.0.1')
+  const browser = await chromium.launch({channel:'chrome',headless:true})
+  const errors=[]
+  try {
+    for(const [width,height] of [[1376,904],[390,844]]){
+      const page=await browser.newPage({viewport:{width,height}})
+      page.setDefaultTimeout(4000)
+      page.on('pageerror',error=>errors.push(error.message))
+      page.on('request',req=>{if(new URL(req.url()).origin!==url.origin)errors.push('Unexpected network origin')})
+      await page.goto(url.href)
+      await page.waitForSelector('.call')
+      assert.deepEqual(await page.locator('.metric b').allTextContents(),['12','12','4','1'])
+      assert.equal(await page.locator('.call').count(),12)
+      assert.match(await page.locator('#trace').innerText(),/Lease expired/)
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      fs.mkdirSync('reports/local',{recursive:true})
+      await page.screenshot({path:'reports/local/'+width+'.png',fullPage:true})
+      const btn=page.locator('.call').nth(2)
+      await btn.focus()
+      await page.keyboard.press('Enter')
+      assert.equal(await btn.getAttribute('aria-pressed'),'true')
+      assert.match(await page.locator('#trace').innerText(),/demo-003/)
+      await page.locator('#retries').click()
+      assert.equal(await page.locator('.call').count(),1)
+      assert.match(await page.locator('#trace').innerText(),/demo-001/)
+      const refreshed=page.waitForResponse(r=>r.url().endsWith('/runs'))
+      await page.locator('#refresh').click()
+      assert.equal((await refreshed).status(),200)
+      await page.locator('#retries').click()
+      assert.equal(await page.locator('.call').count(),12)
+      await page.route('**/runs', route=>route.fulfill({status:503,body:'unavailable'}))
+      await page.locator('#refresh').click()
+      await page.getByText('Unable to load',{exact:false}).waitFor()
+      assert.equal(await page.locator('.call').count(),0)
+      await page.close()
+      console.log('PASS Chrome',width,'px. Counts, timeline, layout, keyboard, filter, refresh and failure handling.')
+    }
+    assert.deepEqual(errors,[])
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

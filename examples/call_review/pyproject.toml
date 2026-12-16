@@ -1,0 +1,14 @@
+[project]
+name = "post-call-review"
+version = "1.0.0"
+description = "Offline verification of synthetic post-call events and handoff outcomes"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "elevenlabs==2.82.0",
+  "fastapi>=0.123,<1",
+  "httpx>=0.28,<1",
+  "uvicorn>=0.37,<1",
+]
+
+[tool.uv]
+package = false

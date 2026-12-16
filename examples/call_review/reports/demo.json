@@ -1,0 +1,259 @@
+{
+  "scenarios": 12,
+  "repeat_deliveries": 12,
+  "outcomes": {
+    "clarify": 4,
+    "hours": 4,
+    "handoff": 4
+  },
+  "turns": [
+    {
+      "id": "demo-012",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "clarify",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-011",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "hours",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-010",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "handoff",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-009",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "clarify",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-008",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "hours",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-007",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "handoff",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-006",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "clarify",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-005",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "handoff",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-004",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "hours",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-003",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "clarify",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-002",
+      "state": "done",
+      "attempt": 1,
+      "outcome": "hours",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "done",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "demo-001",
+      "state": "done",
+      "attempt": 2,
+      "outcome": "handoff",
+      "events": [
+        [
+          "received",
+          0
+        ],
+        [
+          "claimed",
+          1
+        ],
+        [
+          "lease expired",
+          1
+        ],
+        [
+          "claimed",
+          2
+        ],
+        [
+          "done",
+          2
+        ]
+      ]
+    }
+  ]
+}

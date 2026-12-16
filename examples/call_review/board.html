@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post-call review | Service Desk Voice</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#152d39;background:#f1f4f2}
+main,header>div{width:min(1120px,92%);margin:auto}
+header{background:#0b303a;color:white}
+header>div,.bar,.group,.call,.key{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header>div{height:66px}
+.group{justify-content:start;gap:10px}
+svg{color:#74e3be}
+main{padding:26px 0}
+h1{font-size:34px;letter-spacing:-1px;margin:0}
+h2{font-size:18px;margin:0}
+p{margin:5px 0 0;color:#506771}
+.dim{color:#bcd9d8;font-size:14px}
+button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #c1cdce;border-radius:7px;padding:7px 14px}
+button:hover{background:#e6f6ee}
+button:focus-visible{outline:3px solid #366bb9;outline-offset:-3px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.metric,section,article{background:white;border-radius:12px;border:1px solid #d9e1de}
+.metric{padding:14px 20px;font-size:15px;color:#405965}
+.metric b{display:block;color:#103743;font-size:31px;line-height:1.25;font-variant-numeric:tabular-nums}
+.accent{border-bottom:3px solid #148069}
+.pane{display:grid;grid-template-columns:1.22fr 1fr;gap:22px;align-items:start}
+section{overflow:hidden}
+.top,article{padding:19px 24px}
+.call{border:none;border-top:1px solid #e4eaea;border-radius:0;width:100%;padding:13px 24px;display:grid;grid-template-columns:minmax(0,1.15fr) 1fr auto;font-size:15px;text-align:left}
+.call[aria-pressed=true]{background:#e2f4ed;box-shadow:inset 4px 0 #168366}
+code{font:600 15px/1.3 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.call small{font-size:13px;text-align:right}
+#calls{max-height:399px;overflow-y:auto}
+.label{background:#dff4ea;color:#09634f;padding:4px 10px;border-radius:18px;font-size:13px;font-weight:600}
+.amber{background:#fff2d9;color:#8a4a12}
+.key{border-bottom:1px solid #dae5e3;padding-bottom:15px}
+ol{list-style:none;padding:3px 0;margin:13px 0}
+li{display:flex;gap:14px;padding:11px 0;font-size:15px;align-items:center;position:relative}
+li:before{content:'';width:9px;height:9px;background:#17816b;border-radius:10px;z-index:1;box-shadow:0 0 0 4px white}
+li:not(:last-child):after{content:'';position:absolute;top:50%;height:100%;left:4px;border-left:1px solid #a8c3bf}
+li.warn{color:#9c5011}
+li.warn:before{background:#c46816}
+li small{margin-left:auto;color:#556971}
+.explain{font-size:15px;background:#f0f6f5;padding:13px 15px;border-radius:8px;color:#314c52}
+footer{font-size:13px;color:#506771;margin:18px 0 4px}
+@media(max-width:780px){.metrics{grid-template-columns:1fr 1fr;gap:8px}.pane{grid-template-columns:1fr}h1{font-size:26px}.dim{font-size:12px}.call,.top,article{padding:14px}.bar{align-items:start}.metric{padding:12px}.call{gap:8px}#calls{max-height:230px}header>div{height:auto;padding:14px 0}.group{font-size:14px}.call small{font-size:12px}}
+</style>
+<header><div><div class="group"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 13v5M9 6v18m6-21v24m6-17v11m6-8v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><strong>Service Desk Voice</strong></div><span class="dim">Local demo &nbsp; / &nbsp; Synthetic calls</span></div></header>
+<main>
+<div class="bar"><div><h1>Post-call review</h1><p>Inspect a delivery from the signed webhook to the desk decision.</p></div><button id="refresh">Refresh</button></div>
+<div id="stats" class="metrics" aria-live="polite"></div>
+<div class="pane">
+<section aria-label="Conversations"><div class="bar top"><h2>Conversations</h2><button id="retries" aria-pressed="false">Retries only</button></div><div id="calls"></div></section>
+<article aria-live="polite" id="trace"></article>
+</div>
+<footer>Latest 100 records at most. Only routing outcomes and retry history are displayed. No audio or transcripts.</footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const el=(tag,text='',className='')=>{
+  const result=document.createElement(tag)
+  result.textContent=text
+  result.className=className
+  return result
+}
+const labels={received:'Webhook accepted',claimed:'Worker claimed call',done:'Desk result saved',
+  'lease expired':'Lease expired',retry:'Retry scheduled',dead:'Retries exhausted',exhausted:'Retries exhausted'}
+const intents={hours:'Office hours',clarify:'Clarify',handoff:'Handoff'}
+let rows=[], chosen, retryOnly=false
+function showTrace(row){
+  const root=byId('trace')
+  root.replaceChildren()
+  if(!row){root.append(el('p','No conversations in this view.'));return}
+  const head=el('div','','key')
+  head.append(el('h2',row.id),el('span',row.state,row.state==='done'?'label':'label amber'))
+  const list=el('ol')
+  for(const [event,num] of row.events){
+    const note=el('li',labels[event]||event,['received','claimed','done'].includes(event)?'':'warn')
+    note.append(el('small',num?'Attempt '+num:'Ingest'))
+    list.append(note)
+  }
+  const extra=row.events.some(e=>e[0]==='lease expired') ?
+    ' An earlier worker lost its lease. The next attempt reused the same conversation ID so the desk could recognize a replay.' : ''
+  root.append(head,list,el('div','Route · '+(intents[row.outcome]||'No saved decision')+'.'+extra,'explain'))
+}
+function render(){
+  const visible=rows.filter(r=>!retryOnly||r.attempt>1)
+  const selected=visible.find(r=>r.id===chosen)||visible.find(r=>r.attempt>1)||visible[0]
+  const root=byId('calls')
+  root.replaceChildren()
+  if(!visible.length)root.append(el('p','No results.','top'))
+  for(const r of visible){
+    const button=el('button','','call')
+    button.setAttribute('aria-pressed',String(selected===r))
+    button.append(el('code',r.id),el('span',intents[r.outcome]||r.state),
+      el('small',r.attempt+(r.attempt===1?' attempt':' attempts'),r.attempt>1?'label amber':''))
+    button.onclick=()=>{
+      chosen=r.id
+      root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+      showTrace(r)
+    }
+    root.append(button)
+  }
+  showTrace(selected)
+}
+async function reload(){
+  try{
+    const res=await fetch('/runs',{cache:'no-store'})
+    if(!res.ok)throw new Error()
+    rows=await res.json()
+    rows.sort((a,b)=>b.attempt-a.attempt||a.id.localeCompare(b.id))
+    const metrics=[['Conversations',rows.length],['Completed',rows.filter(r=>r.state==='done').length],
+      ['Human handoffs',rows.filter(r=>r.outcome==='handoff').length],['Retried calls',rows.filter(r=>r.attempt>1).length]]
+    byId('stats').replaceChildren(...metrics.map(([name,value],i)=>{
+      const card=el('div',name,'metric'+(i===1?' accent':''))
+      card.append(el('b',value))
+      return card
+    }))
+    render()
+  }catch{rows=[];render();byId('stats').textContent='Unable to load the local queue. Try Refresh.'}
+}
+byId('retries').onclick=()=>{
+  retryOnly=!retryOnly
+  byId('retries').setAttribute('aria-pressed',String(retryOnly))
+  byId('retries').textContent=retryOnly?'Show all':'Retries only'
+  render()
+}
+byId('refresh').onclick=reload
+reload()
+</script></html>

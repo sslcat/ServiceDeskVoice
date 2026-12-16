@@ -16,3 +16,9 @@ Interview walkthrough: trace the variable from the document to the resolver and 
 [Resolution Lab](examples/resolution_lab/README.md) links a synthetic HTTP handoff to a scoped Python MCP server. Inspect a ticket, retrieve cited guidance, retry a proposal and review its persisted outcome. The walkthrough includes reproducible checks, the raw measurements and a local browser report.
 
 ![Resolution Lab running on synthetic tickets](examples/resolution_lab/reports/handoff.png)
+
+## Recovering a dropped post-call response
+
+[Post-call review](examples/call_review/README.md) uses the ElevenLabs Python SDK offline to verify signed synthetic calls. Inspect the worker timeline, follow a retry across a Python queue and the Node desk, and reproduce both local timing runs.
+
+![A retried synthetic conversation on the review screen](examples/call_review/reports/calls.png)
