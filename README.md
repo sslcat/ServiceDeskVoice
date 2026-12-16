@@ -28,3 +28,9 @@ Interview walkthrough: trace the variable from the document to the resolver and 
 [RouteBench](examples/route_bench/README.md) compares word-based retrieval and two MiniLM variants. Reproduce the CPU measurements and replay a case where a different group of requests changed the routing decision.
 
 ![Synthetic routing measurements and one replay](examples/route_bench/reports/decisions.png)
+
+## When the menu changes a transcript
+
+[Order audit](examples/order_audit/README.md) compares two decodes of each of 144 synthetic speech clips. A store menu helped recover 19 exact orders but lost one corrected order. The browser view makes the regression and the low success rate under strong noise easy to inspect.
+
+![Local comparison of menu context and a cold brew order](examples/order_audit/results/order-audit.png)

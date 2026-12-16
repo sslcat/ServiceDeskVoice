@@ -1,0 +1,6 @@
+# CPU reference runtime, Python 3.12. Do not commit models or synthesized audio.
+faster-whisper==1.2.1
+ctranslate2==4.9.3
+espeakng-loader==0.2.4
+numpy==2.5.5
+scipy==1.18.1

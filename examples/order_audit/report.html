@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:">
+<title>Order audit • speech recognition</title>
+<style>
+:root{--ink:#18283a;--dim:#4b6373;--line:#d2dee2;--a:#586995;--b:#027971;--warn:#93441c}
+*{box-sizing:border-box}body{font:16px/1.5 'Segoe UI',Arial,sans-serif;color:var(--ink);margin:0;background:#f5f8f8}
+header{background:#142c3b;color:#f5ffff}main,.row{margin:auto;max-width:1240px;padding:0 32px}
+.row,.head,.keys,.switch,.numbers,.pair,.chart>div,.tail{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.row{min-height:54px}header span{font:600 13px Consolas,monospace;letter-spacing:1px;color:#a2e4d8}
+.head{padding:22px 0 20px}h1{font-size:32px;letter-spacing:-1.1px;margin:0 0 3px}p{margin:0;color:var(--dim)}h2{font-size:18px;margin:0 0 8px}
+button,select{color:var(--ink);background:white;border:1px solid var(--line);border-radius:6px;padding:9px 13px;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px}
+button:hover,select:hover{border-color:var(--b)}:focus-visible{outline:3px solid #ec9700}
+.grid{display:grid;grid-template-columns:1.09fr 1fr;gap:18px}
+article{background:#fff;border:1px solid var(--line);padding:20px 24px;border-radius:12px;min-width:0}
+.numbers{align-items:stretch;gap:0;margin:0 0 18px}.numbers>div{flex:1}
+.numbers>div+div{border-left:1px solid var(--line);padding-left:22px}.numbers b{font-size:30px;line-height:1.25;letter-spacing:-.6px;display:block;font-variant-numeric:tabular-nums}
+small,.sub{display:block;color:var(--dim);font-weight:500;font-size:14px;line-height:1.55}
+.keys{justify-content:flex-start;gap:24px;color:var(--dim);font-size:14px;margin-bottom:9px}.keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.a,.keys i.a{background:var(--a)}.b,.keys i.b{background:var(--b)}
+.chart>div{margin:12px 0;gap:8px}.chart label{width:86px;font-size:14px;font-weight:600}
+.chart section{flex:1}.bar{height:12px;display:block;border-radius:3px;min-width:2px}.bar+.bar{margin-top:5px}
+.track{background:#f0f4f7;border-radius:4px}.chart strong{font:600 15px Consolas,monospace;min-width:107px;text-align:right;white-space:nowrap}
+.chart strong em{font-style:normal;color:var(--b)}.chart>div:last-child{margin-bottom:16px}
+.good{color:var(--b)}.warn{color:var(--warn)}.score{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:60% 40%;align-items:center}
+.score b{text-align:right;font-variant-numeric:tabular-nums}.sub span{font-weight:600}
+.trace{margin-top:18px}.trace .head{padding:0 0 16px}.trace h2{margin:0}.switch{gap:8px}
+.ref{background:#f2f6f7;padding:13px 16px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ref b{font-size:18px}.ref code{max-width:42%;font-size:14px;color:#294559}
+.pair{align-items:stretch;gap:26px;margin:16px 0}.pair>div{width:50%;min-width:0;border-left:4px solid var(--a);padding-left:14px}.pair>div+div{border-color:var(--b)}
+.heard{display:block;overflow-wrap:anywhere;font-weight:600;margin:3px 0;font-size:17px}
+.tail{border-top:1px solid var(--line);padding-top:12px}.tail p{font-size:14px}
+audio{width:255px;height:36px}audio[hidden]{display:none}
+footer{color:var(--dim);padding:14px 0 18px;font-size:14px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.row,.head,.switch,.ref,.pair,.tail{flex-wrap:wrap}.pair>div{width:100%}.row,.head{padding-top:14px;padding-bottom:14px}.ref code{max-width:100%}}
+@media(max-width:550px){main,.row{padding-left:12px;padding-right:12px}article{padding:15px}h1{font-size:26px}.numbers{flex-wrap:wrap;gap:12px}.numbers>div{flex:40%}.numbers>div+div{border-left:none;padding:0}.keys{gap:12px}.chart label{width:60px}.chart strong{min-width:88px;font-size:12px}.switch{gap:5px}.switch select{max-width:100%}}
+</style>
+<header><div class="row"><b>Service Desk Voice &nbsp; / &nbsp; Order audit</b><span>WHISPER TINY.EN &nbsp; · &nbsp; CPU INT8</span></div></header>
+<main>
+<div class="head"><div><h1>Does menu context change the order?</h1><p>Two synthetic voices, two stores and three sound conditions. Every clip runs both ways.</p></div>
+<label>Store &nbsp;<select id="store" aria-label="Store"><option value="">Both stores</option><option value="harbor">Harbor</option><option value="grove">Grove</option></select></label></div>
+<div class="grid">
+<article><h2>Exact order proposals</h2><div class="keys"><span><i class="a"></i>Without menu</span><span><i class="b"></i>With menu</span></div>
+<div id="bars" class="chart"></div>
+<div class="sub" id="barText"></div></article>
+<article><h2>Where the decision changed</h2>
+<div class="numbers" id="changes"></div>
+<div class="score"><span>Word error rate</span><b id="wer"></b></div>
+<div class="score"><span>Required holds preserved</span><b id="holds"></b></div>
+<div class="score"><span>Incorrect items proposed</span><b id="errors"></b></div>
+<small id="count"></small>
+</article></div>
+<article class="trace">
+<div class="head"><div><h2>Listen and compare</h2><small id="meta"></small></div>
+<div class="switch"><select id="filter" aria-label="Decision change"><option value="gain">Recovered</option><option value="loss">Regressed</option><option value="miss">Missed twice</option><option value="all">All pairs</option></select><button id="prev" aria-label="Previous clip">←</button><span id="page"></span><button id="next" aria-label="Next clip">→</button></div></div>
+<div id="example" aria-live="polite"><div class="ref"><div><small>Reference</small><b id="reference"></b></div><code id="goal"></code></div>
+<div class="pair"><div><small>Without menu</small><span class="heard" id="a"></span><small id="outA"></small></div><div><small>With menu</small><span class="heard" id="b"></span><small id="outB"></small></div></div></div>
+<div class="tail"><p id="hint"></p><audio id="player" controls hidden preload="none"></audio></div>
+</article>
+<footer>Local experiment with synthetic speech and generated noise. Proposals require readback. No real orders were placed.</footer>
+</main>
+<script>
+const rows=/*ROWS*/,audio=/*AUDIO*/;
+const el=id=>document.getElementById(id), put=(id,x)=>el(id).textContent=x;
+let pairs=[],current=[],index=0;
+const all=rows.filter(r=>r.mode==='plain').map(r=>[r,rows.find(s=>s.mode==='catalog'&&s.pair===r.pair)]);
+const exact=r=>r.outcome==='exact', count=(a,fn)=>a.filter(fn).length;
+const filters={gain:([a,b])=>!exact(a)&&exact(b),loss:([a,b])=>exact(a)&&!exact(b),miss:([a,b])=>a.outcome==='missed'&&b.outcome==='missed',all:()=>true};
+function node(tag,t,cl){const n=document.createElement(tag);n.textContent=t;if(cl)n.className=cl;return n}
+function chart(){
+ pairs=all.filter(([a])=>!el('store').value||a.site===el('store').value);
+ const eligible=pairs.filter(([a])=>a.expected);
+ el('bars').replaceChildren();
+ for(const [tag,snr] of [['Overall','all'],['Clean',null],['+12 dB',12],['+3 dB',3]]){
+  const data=eligible.filter(([a])=>snr==='all'||a.snr===snr),n=data.length;
+  const a=count(data,q=>exact(q[0])),b=count(data,q=>exact(q[1]));
+  const row=node('div',''),group=node('section','','track'),label=node('strong',a+' → ');
+  label.append(node('em',b+' / '+n));
+  for(const [cls,val] of [['a',a],['b',b]]){const bar=node('span','','bar '+cls);bar.style.width=val/n*100+'%';group.append(bar)}
+  row.append(node('label',tag),group,label);el('bars').append(row);
+ }
+ put('barText','Exact matches require the right store item, quantity, size and modifier. The denominator excludes holds.');
+ el('changes').replaceChildren();
+ for(const [key,title,style] of [['gain','Recovered','good'],['loss','Regressed','warn'],['miss','Missed twice','']]){
+  const box=node('div','');box.append(node('b',count(pairs,filters[key]),style),node('small',title));el('changes').append(box)
+ }
+ const sum=(arr,key)=>arr.reduce((s,x)=>s+x[key],0);
+ function compare(fn){return [0,1].map(i=>fn(pairs.map(p=>p[i]))).join(' → ')}
+ put('wer',compare(r=>(100*sum(r,'edits')/sum(r,'words')).toFixed(1)+'%'));
+ put('holds',compare(r=>count(r,a=>a.outcome==='held')+' / '+count(r,a=>!a.expected)));
+ put('errors',compare(r=>count(r,a=>a.outcome==='wrong')));
+ put('count',pairs.length+' paired clips · '+pairs.length*2+' decodes · selected stores');
+ filter();
+}
+function filter(){current=pairs.filter(filters[el('filter').value]);index=0;show()}
+function show(){
+ const player=el('player');player.pause();player.removeAttribute('src');player.hidden=true;
+ const empty=!current.length;
+ el('example').hidden=empty;el('prev').disabled=el('next').disabled=current.length<2;
+ put('page',(empty?0:index+1)+' / '+current.length);
+ if(empty){put('meta','No pairs in this selection.');put('hint','Change the store or decision filter.');return}
+ const [a,b]=current[index];
+ put('reference',a.reference);put('goal',a.expected||'No item should be proposed');
+ put('meta',a.site.toUpperCase()+' / '+a.version+'   ·   '+a.pair+'   ·   '+a.voice+' at '+a.pace+' wpm   ·   '+(a.snr===null?'clean':'+'+a.snr+' dB SNR'));
+ for(const [r,k] of [[a,'a'],[b,'b']]){
+  put(k,r.heard||'(empty)');put('out'+k.toUpperCase(),(r.proposed||r.reason)+'   ·   '+r.edits+(r.edits===1?' word edit':' word edits'));
+ }
+ if(audio){player.hidden=false;player.src='audio/'+a.pair+'.wav'}
+ put('hint',audio?'Both decodes used the same local audio.':'Run the benchmark with --audio and render local/run.json for playback.');
+}
+el('store').onchange=chart;el('filter').onchange=filter;
+el('prev').onclick=()=>{index=(index+current.length-1)%current.length;show()};
+el('next').onclick=()=>{index=(index+1)%current.length;show()};
+chart();
+</script>
+</html>
